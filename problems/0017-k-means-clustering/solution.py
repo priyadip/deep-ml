@@ -1,7 +1,4 @@
-import math
-def euclidean_distance(point1: tuple[float, ...], point2: tuple[float, ...]) -> float:
-  """Calculates the Euclidean distance between two n-dimensional points."""
-  return math.sqrt(sum((a - b) ** 2 for a, b in zip(point1, point2)))
+import numpy as np
 
 
 def k_means_clustering(
@@ -10,48 +7,38 @@ def k_means_clustering(
     initial_centroids: list[tuple[float, ...]],
     max_iterations: int,
 ) -> list[tuple[float, ...]]:
-
-  # 1. Initialization
-  centroids = [tuple(c) for c in initial_centroids]
+  # 1. Initialization: Convert inputs to NumPy float arrays
+  centroids = np.array(initial_centroids, dtype=float)
 
   if not points:
-    return [tuple(round(coord, 4) for coord in c) for c in centroids]
+    return [tuple(round(float(coord), 4) for coord in c) for c in centroids]
 
-  dimensions = len(points[0])
+  pts = np.array(points, dtype=float)
 
   # 4. Iteration
   for _ in range(max_iterations):
-    # Initialize k empty buckets for cluster assignments
-    clusters: list[list[tuple[float, ...]]] = [[] for _ in range(k)]
+    # 2. Assignment Step (Vectorized Euclidean distance)
+    # pts[:, np.newaxis] has shape (n, 1, d); centroids has shape (k, d)
+    # Broadcasting produces pairwise differences of shape (n, k, d)
+    distances = np.linalg.norm(pts[:, np.newaxis] - centroids, axis=2)
 
-    # 2. Assignment Step
-    for point in points:
-      # Find the index of the nearest centroid
-      closest_idx = min(
-          range(k), key=lambda idx: euclidean_distance(point, centroids[idx])
-      )
-      clusters[closest_idx].append(point)
+    # Nearest centroid index for each point, shape (n,)
+    labels = np.argmin(distances, axis=1)
 
     # 3. Update Step
-    new_centroids: list[tuple[float, ...]] = []
+    new_centroids = centroids.copy()
     for idx in range(k):
-      cluster_points = clusters[idx]
-      if cluster_points:
-        # Compute the component-wise mean across all points in the cluster
-        mean_point = tuple(
-            sum(p[dim] for p in cluster_points) / len(cluster_points)
-            for dim in range(dimensions)
-        )
-        new_centroids.append(mean_point)
-      else:
-        # Retain the previous centroid if the cluster is empty
-        new_centroids.append(centroids[idx])
+      cluster_points = pts[labels == idx]
+      if len(cluster_points) > 0:
+        # Compute component-wise mean across axis 0
+        new_centroids[idx] = cluster_points.mean(axis=0)
+      # If empty, new_centroids[idx] naturally retains centroids[idx]
 
     centroids = new_centroids
 
-  # 5. Result: Round each coordinate to the nearest fourth decimal
+  # 5. Result: Round to 4 decimals and convert back to list[tuple[float, ...]]
   final_centroids = [
-      tuple(round(coord, 4) for coord in centroid) for centroid in centroids
+      tuple(round(float(coord), 4) for coord in c) for c in centroids
   ]
 
   return final_centroids
