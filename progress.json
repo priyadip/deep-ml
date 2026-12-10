@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T12:42:26.751Z",
+  "generated_at": "2026-12-10T06:55:22.617Z",
   "items": {
     "problem:3": {
       "kind": "problem",
@@ -36,9 +36,9 @@
       "url": "https://www.deep-ml.com/problems/17",
       "path": "problems/0017-k-means-clustering",
       "first_solved_at": "2026-12-09T12:41:18.904Z",
-      "last_pushed_at": "2026-12-09T12:42:26.277Z",
+      "last_pushed_at": "2026-12-10T06:55:22.586Z",
       "language": "python",
-      "lines": 44
+      "lines": 30
     }
   }
 }
