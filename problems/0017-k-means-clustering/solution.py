@@ -23,6 +23,6 @@ def k_means_clustering(
                 new_centroids[idx] = cluster_points.mean(axis=0)
         if np.allclose(centroids,new_centroids):
             break
-            centroids = new_centroids
-    return [tuple(round(coord, 4) for coord in c) for c in new_centroids]
+        centroids = new_centroids
+    return [tuple(round(coord, 4) for coord in c) for c in centroids]
     
