@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T19:24:59.928Z",
+  "generated_at": "2026-12-15T19:35:35.796Z",
   "items": {
     "problem:3": {
       "kind": "problem",
@@ -75,7 +75,7 @@
       "url": "https://www.deep-ml.com/problems/259",
       "path": "problems/0259-implement-dbscan-clustering-algorithm",
       "first_solved_at": "2026-12-15T19:24:58.699Z",
-      "last_pushed_at": "2026-12-15T19:24:58.699Z",
+      "last_pushed_at": "2026-12-15T19:35:35.263Z",
       "language": "python",
       "lines": 45
     }

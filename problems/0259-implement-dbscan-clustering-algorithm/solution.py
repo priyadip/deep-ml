@@ -1,30 +1,31 @@
-import numpy as np
+import torch
 from collections import deque
 
-def dbscan(X: np.ndarray, eps: float, min_samples: int) -> np.ndarray:
+def dbscan(X: torch.Tensor, eps: float, min_samples: int) -> torch.Tensor:
     """
     Implement DBSCAN clustering algorithm.
     
     Parameters:
-    - X: 2D numpy array of shape (n_samples, n_features)
+    - X: 2D torch tensor of shape (n_samples, n_features)
     - eps: Maximum distance between two samples to be considered neighbors
     - min_samples: Minimum number of samples in a neighborhood for a core point
     
     Returns:
-    - labels: 1D numpy array of cluster labels (-1 for noise points)
+    - labels: 1D torch tensor of cluster labels (-1 for noise points)
     """
-    n = len(X)
+    n = X.shape[0]
+    if n == 0:
+        return torch.empty(0, dtype=torch.long, device=X.device)
+
     # Pairwise Euclidean distance matrix & boolean adjacency (distance <= eps)
-    dists = np.linalg.norm(X[:, None] - X[None, :], axis=-1)
+    dists = torch.cdist(X, X, p=2)
     adj = dists <= eps
-    is_core = adj.sum(axis=-1) >= min_samples
+    is_core = adj.sum(dim=1) >= min_samples
 
-
-    labels = np.full(n, -1, dtype=int)
+    labels = torch.full((n,), -1, dtype=torch.long, device=X.device)
     cluster_id = 0
 
     for i in range(n):
-        # Start a new cluster only from an unvisited core point
         if not is_core[i] or labels[i] != -1:
             continue
 
@@ -33,7 +34,7 @@ def dbscan(X: np.ndarray, eps: float, min_samples: int) -> np.ndarray:
 
         while queue:
             curr = queue.popleft()
-            for nb in np.where(adj[curr])[0]:
+            for nb in torch.where(adj[curr])[0].tolist():
                 if labels[nb] == -1:
                     labels[nb] = cluster_id
                     if is_core[nb]:
@@ -42,4 +43,3 @@ def dbscan(X: np.ndarray, eps: float, min_samples: int) -> np.ndarray:
         cluster_id += 1
 
     return labels
-    
