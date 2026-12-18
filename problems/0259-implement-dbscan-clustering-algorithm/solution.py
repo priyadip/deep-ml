@@ -1,4 +1,6 @@
 import torch
+
+"""deque (pronounced "deck", short for double-ended queue) from Python's built-in collections module is a list-like container optimized for $O(1)$ (constant-time) insertions and removals from both ends."""
 from collections import deque
 
 def dbscan(X: torch.Tensor, eps: float, min_samples: int) -> torch.Tensor:
@@ -15,9 +17,9 @@ def dbscan(X: torch.Tensor, eps: float, min_samples: int) -> torch.Tensor:
     """
     n = X.shape[0]
     if n == 0:
-        return torch.empty(0, dtype=torch.long, device = X.device)
+        return torch.empty(0, dtype=torch.long, device = X.device) #it is an empty 1D tensor of length 0 (tensor([], dtype=torch.int64))
     
-    dist = torch.cdist(X,X,p=2)
+    dist = torch.cdist(X,X,p=2) #d_p(x, y) = (sum_{k=1}^{d}|x_k-y_k|^p) ^ (1/p)
     adj = dist <= eps
     is_core = adj.sum(dim=-1)>=min_samples
 
