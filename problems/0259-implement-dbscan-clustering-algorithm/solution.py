@@ -15,21 +15,18 @@ def dbscan(X: torch.Tensor, eps: float, min_samples: int) -> torch.Tensor:
     """
     n = X.shape[0]
     if n == 0:
-        return torch.empty(0, dtype=torch.long, device=X.device)
-
-    # Pairwise Euclidean distance matrix & boolean adjacency (distance <= eps)
-    dists = torch.cdist(X, X, p=2)
-    adj = dists <= eps
-    is_core = adj.sum(dim=1) >= min_samples
+        return torch.empty(0, dtype=torch.long, device = X.device)
+    
+    dist = torch.cdist(X,X,p=2)
+    adj = dist <= eps
+    is_core = adj.sum(dim=-1)>=min_samples
 
     labels = torch.full((n,), -1, dtype=torch.long, device=X.device)
     cluster_id = 0
 
     for i in range(n):
-        if not is_core[i] or labels[i] != -1:
+        if labels[i] != -1 or not is_core[i]:
             continue
-
-        labels[i] = cluster_id
         queue = deque([i])
 
         while queue:
@@ -39,7 +36,9 @@ def dbscan(X: torch.Tensor, eps: float, min_samples: int) -> torch.Tensor:
                     labels[nb] = cluster_id
                     if is_core[nb]:
                         queue.append(nb)
-
         cluster_id += 1
 
     return labels
+
+
+
