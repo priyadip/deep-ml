@@ -2,7 +2,7 @@
 
 My machine learning practice from [Deep-ML](https://www.deep-ml.com). Every solution here was written by hand.
 
-**6** solved · 6 problems · 0 labs · 0 math · 0 intuition
+**7** solved · 7 problems · 0 labs · 0 math · 0 intuition
 
 ![Coverage](./coverage.svg)
 
@@ -17,6 +17,7 @@ My machine learning practice from [Deep-ML](https://www.deep-ml.com). Every solu
 | [Implement DBSCAN Clustering Algorithm](https://www.deep-ml.com/problems/259) | medium | 2026-12-15 | [solution](problems/0259-implement-dbscan-clustering-algorithm) |
 | [Implement TF-IDF (Term Frequency-Inverse Document Frequency)](https://www.deep-ml.com/problems/60) | medium | 2026-11-03 | [solution](problems/0060-implement-tf-idf-term-frequency-inverse-document-frequency) |
 | [K-Means Clustering](https://www.deep-ml.com/problems/17) | medium | 2026-12-09 | [solution](problems/0017-k-means-clustering) |
+| [Mean Shift Clustering](https://www.deep-ml.com/problems/823) | medium | 2026-12-18 | [solution](problems/0823-mean-shift-clustering) |
 | [Silhouette Score for Clustering Evaluation](https://www.deep-ml.com/problems/254) | medium | 2026-12-11 | [solution](problems/0254-silhouette-score-for-clustering-evaluation) |
 
 ---

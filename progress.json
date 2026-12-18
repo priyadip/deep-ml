@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T15:18:47.285Z",
+  "generated_at": "2026-12-18T16:41:43.329Z",
   "items": {
     "problem:3": {
       "kind": "problem",
@@ -76,6 +76,19 @@
       "path": "problems/0259-implement-dbscan-clustering-algorithm",
       "first_solved_at": "2026-12-15T19:24:58.699Z",
       "last_pushed_at": "2026-12-18T15:18:46.342Z",
+      "language": "python",
+      "lines": 47
+    },
+    "problem:823": {
+      "kind": "problem",
+      "id": "823",
+      "title": "Mean Shift Clustering",
+      "difficulty": "medium",
+      "category": "Machine Learning",
+      "url": "https://www.deep-ml.com/problems/823",
+      "path": "problems/0823-mean-shift-clustering",
+      "first_solved_at": "2026-12-18T16:41:43.366Z",
+      "last_pushed_at": "2026-12-18T16:41:43.366Z",
       "language": "python",
       "lines": 47
     }
